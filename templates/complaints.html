@@ -1,0 +1,293 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="page-title mb-1">
+            Complaint Management Center
+        </h2>
+
+        <p class="text-secondary">
+            Monitor, track and analyze citizen complaints
+        </p>
+
+    </div>
+
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+
+        <div class="stat-card">
+
+            <h6>Total Complaints</h6>
+
+            <h2>{{ complaints|length }}</h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="stat-card">
+
+            <h6>Pending</h6>
+
+            <h2>
+                {{ complaints|selectattr("status","equalto","Pending")|list|length }}
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="stat-card">
+
+            <h6>Resolved</h6>
+
+            <h2>
+                {{ complaints|selectattr("status","equalto","Resolved")|list|length }}
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="stat-card">
+
+            <h6>High Priority</h6>
+
+            <h2>
+                {{ complaints|selectattr("priority","equalto","High")|list|length }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card dashboard-card p-4 complaints-table">
+    <div class="table-responsive"></div>
+
+    <table class="table table-hover align-middle"
+       style="min-width: 1800px;">
+
+        <thead>
+
+            <tr>
+
+
+                <th>ID</th>
+
+                <th>Title</th>
+
+                <th>Category</th>
+
+                <th>Update Status</th>
+
+                <th>Tracking Status</th>
+
+                <th>Priority</th>
+
+                <th>Date</th>
+
+                <th>Latitude</th>
+
+                <th>Longitude</th>
+                
+                <th>AI Analysis</th>
+                
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for complaint in complaints %}
+
+            <tr>
+
+                <td>
+                    #{{ complaint.id }}
+                </td>
+
+                <td>
+                    <strong>
+                        {{ complaint.title }}
+                    </strong>
+                </td>
+
+                <td>
+
+                    <span class="badge bg-info">
+
+                        {{ complaint.category }}
+
+                    </span>
+
+                </td>
+
+                <td>
+
+<select
+    class="form-select"
+    style="min-width:170px;"
+    onchange="location = this.value;">
+
+    <option selected>
+        Update Status
+    </option>
+
+    <option value="{{ url_for('update_tracking',
+    complaint_id=complaint.id,
+    status='Under Review') }}">
+        Under Review
+    </option>
+
+    <option value="{{ url_for('update_tracking',
+    complaint_id=complaint.id,
+    status='Assigned') }}">
+        Assigned
+    </option>
+
+    <option value="{{ url_for('update_tracking',
+    complaint_id=complaint.id,
+    status='In Progress') }}">
+        In Progress
+    </option>
+
+    <option value="{{ url_for('update_tracking',
+    complaint_id=complaint.id,
+    status='Resolved') }}">
+        Resolved
+    </option>
+
+</select>
+
+</td>
+
+                <td>
+
+                    {% if complaint.tracking_status == "Submitted" %}
+
+                        <span class="badge bg-secondary">
+                            Submitted
+                        </span>
+
+                    {% elif complaint.tracking_status == "Under Review" %}
+
+                        <span class="badge bg-warning text-dark">
+                        Under Review
+                        </span>
+
+{% elif complaint.tracking_status == "Assigned" %}
+
+<span class="badge bg-info">
+    Assigned
+</span>
+
+{% elif complaint.tracking_status == "In Progress" %}
+
+<span class="badge bg-primary">
+    In Progress
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+    Resolved
+</span>
+
+{% endif %}
+
+</td>
+
+                <td>
+
+                    {% if complaint.priority == "High" %}
+
+                        <span class="badge bg-danger">
+                            High
+                        </span>
+
+                    {% elif complaint.priority == "Medium" %}
+
+                        <span class="badge bg-warning text-dark">
+                            Medium
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+                            Low
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {{ complaint.created_at.strftime('%d-%m-%Y') }}
+
+                </td>
+
+                <td>{{ complaint.latitude }}</td>
+                
+                <td>{{ complaint.longitude }}</td>
+                
+                <td>
+                    <a href="{{ url_for('ai_analysis', complaint_id=complaint.id) }}"
+                    class="btn btn-primary btn-sm">
+                        View AI
+                    </a>
+                </td>
+                <td>
+
+                    {% if complaint.status != "Resolved" %}
+
+                    <a
+                        href="{{ url_for('resolve_complaint', complaint_id=complaint.id) }}"
+                        class="btn btn-success btn-sm">
+
+                        Resolve
+
+                    </a>
+
+                    {% else %}
+
+                    <span class="badge bg-success">
+                        Completed
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

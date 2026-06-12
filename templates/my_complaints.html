@@ -1,0 +1,167 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="page-title mb-1">
+            My Complaints
+        </h2>
+
+        <p class="text-secondary">
+            Monitor, track and analyze citizen complaints
+        </p>
+
+    </div>
+
+</div>
+
+<div class="card dashboard-card p-4">
+
+    <table class="table table-hover align-middle">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Title</th>
+
+                <th>Category</th>
+
+                <th>Status</th>
+
+                <th>Priority</th>
+
+                <th>Date</th>
+
+                <th>Latitude</th>
+
+                <th>Longitude</th>
+                
+                
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for complaint in complaints %}
+
+            <tr>
+
+                <td>
+                    #{{ complaint.id }}
+                </td>
+
+                <td>
+                    <strong>
+                        {{ complaint.title }}
+                    </strong>
+                </td>
+
+                <td>
+
+                    <span class="badge bg-info">
+
+                        {{ complaint.category }}
+
+                    </span>
+
+                </td>
+
+                <td>
+
+{% if complaint.tracking_status == "Submitted" %}
+
+    <span class="badge bg-secondary">
+        Submitted
+    </span>
+
+{% elif complaint.tracking_status == "Under Review" %}
+
+    <span class="badge bg-warning text-dark">
+        Under Review
+    </span>
+
+{% elif complaint.tracking_status == "Assigned" %}
+
+    <span class="badge bg-info">
+        Assigned
+    </span>
+
+{% elif complaint.tracking_status == "In Progress" %}
+
+    <span class="badge bg-primary">
+        In Progress
+    </span>
+
+{% elif complaint.tracking_status == "Resolved" %}
+
+    <span class="badge bg-success">
+        Resolved
+    </span>
+
+{% else %}
+
+    <span class="badge bg-secondary">
+        Submitted
+    </span>
+
+{% endif %}
+
+</td>
+
+                <td>
+
+                    {% if complaint.priority == "High" %}
+
+                        <span class="badge bg-danger">
+                            High
+                        </span>
+
+                    {% elif complaint.priority == "Medium" %}
+
+                        <span class="badge bg-warning text-dark">
+                            Medium
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+                            Low
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {{ complaint.created_at.strftime('%d-%m-%Y') }}
+
+                </td>
+
+                <td>{{ complaint.latitude }}</td>
+                
+                <td>{{ complaint.longitude }}</td>
+                
+                
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
+

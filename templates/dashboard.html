@@ -1,0 +1,224 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="hero-banner">
+
+    <div>
+
+        <span class="status-pill">
+            🟢 SYSTEM OPERATIONAL
+        </span>
+
+        <h1 class="hero-main-title">
+            Smart City Operations Center
+        </h1>
+
+        <p class="hero-main-subtitle">
+            AI + Machine Learning Powered Civic Intelligence Platform
+        </p>
+
+    </div>
+
+    <div class="hero-accuracy">
+
+        <h2>98.5%</h2>
+
+        <p>ML Accuracy</p>
+
+    </div>
+
+</div>
+
+<!-- STATISTICS -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-icon">
+            <i class="fas fa-file-alt"></i>
+            </div>
+            <h5>Total Complaints</h5>
+            <h2>{{ total }}</h2>
+
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-icon">
+            <i class="fas fa-check-circle"></i>
+            </div>
+            <h5>Resolved </h5>
+            <h2>{{ resolved }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+            </div>
+            <h5>Pending</h5>
+            <h2>{{ pending }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="stat-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h5>Critical</h5>
+            <h2>{{ critical }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- ANALYTICS -->
+
+<div class="row g-4">
+
+    <div class="col-lg-8">
+
+        <div class="dashboard-card">
+
+            <h4>Complaint Analytics</h4>
+
+            <div style="height:350px;">
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="dashboard-card">
+
+            <h4>AI Insights</h4>
+
+            <hr>
+
+            {% for insight in insights %}
+
+            <div class="mb-3">
+
+                <div class="alert alert-info">
+
+                    🤖 {{ insight }}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+       </div>
+
+    </div>
+
+ </div>
+
+<!-- HEATMAP -->
+
+<div class="row mt-4">
+
+    <div class="col-12">
+
+        <div class="dashboard-card">
+
+            <h4>Smart City Heatmap</h4>
+
+            <div class="placeholder-box">
+
+                <div>
+
+                    <h3>🗺️ Live City Intelligence Map</h3>
+
+                    <p class="mt-3">
+                        Monitor complaint hotspots, high-risk zones,
+                        and citizen issue clusters in real time.
+                    </p>
+
+                    <a href="{{ url_for('heatmap') }}"
+                    class="btn btn-primary mt-4">
+
+                        Open Heatmap
+
+                    </a>
+
+                </div>
+
+</div>
+
+                
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const ctx = document.getElementById("categoryChart");
+
+    if (!ctx) return;
+
+    new Chart(ctx, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+                "Roads",
+                "Garbage",
+                "Water Supply",
+                "Electricity"
+            ],
+
+            datasets: [{
+                data: [
+                    {{ roads }},
+                    {{ garbage }},
+                    {{ water }},
+                    {{ electricity }}
+                ],
+                borderWidth: 0
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "white"
+                    }
+                }
+            }
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
+
